@@ -1,8 +1,8 @@
 name: publish
 
 # Publishes to npm when a GitHub release is published.
-# Uses npm trusted publishing (OIDC): configure it once on npmjs.com →
-# patterncraft → Settings → Trusted publishing (repo ozkurtomer/patterncraft, workflow publish.yml).
+# Auth: the NPM_TOKEN repository secret (granular access token, read and write),
+# or npm trusted publishing (OIDC) configured on npmjs.com → patterncraft → Settings.
 on:
   release:
     types: [published]
@@ -32,3 +32,5 @@ jobs:
           fi
       - if: steps.check.outputs.skip != 'true'
         run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

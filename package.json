@@ -1,6 +1,6 @@
 {
   "name": "patterncraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agentic snippet & pattern assistant: index your personal code patterns, adapt them to any project with a self-healing LLM loop, extract new ones. CLI + MCP server.",
   "author": "ozkurtomer",
   "homepage": "https://github.com/ozkurtomer/patterncraft#readme",

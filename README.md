@@ -4,7 +4,7 @@
 
 **Your own code patterns, adapted to any project, verified by the build.**
 
-[![npm](https://img.shields.io/npm/v/patterncraft?color=cb3837&logo=npm)](https://www.npmjs.com/package/patterncraft)
+[![npm](https://img.shields.io/npm/v/@ozkurtomer/patterncraft?color=cb3837&logo=npm)](https://www.npmjs.com/package/@ozkurtomer/patterncraft)
 [![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
@@ -26,7 +26,7 @@ types, naming language, formatting), writes them with backups and keeps fixing u
 It can also turn good code from a project into a new reusable pattern.
 
 ```bash
-npx patterncraft init --with-examples && npx patterncraft search retry
+npx @ozkurtomer/patterncraft init --with-examples && npx @ozkurtomer/patterncraft search retry
 ```
 
 It runs as a **CLI** and as an **MCP server** with a ready-made **Claude Code skill**, and works with
@@ -80,12 +80,12 @@ in one searchable library and lets an agent do the boring adaptation, with guard
 Requires Node.js 22.12+.
 
 ```bash
-npm install -g patterncraft     # puts `patterncraft` and `pcraft` on your PATH
+npm install -g @ozkurtomer/patterncraft     # puts `patterncraft` and `pcraft` on your PATH
 patterncraft init --with-examples
 patterncraft search retry
 ```
 
-Or run it without installing: `npx patterncraft <command>`.
+Or run it without installing: `npx @ozkurtomer/patterncraft <command>`.
 
 `init` creates `~/.patterncraft/` with `config.yaml`, `library/` and `index.json`.
 
@@ -227,7 +227,7 @@ patterncraft init --claude          # adds .claude/skills/patterncraft/SKILL.md 
 or register only the MCP server globally:
 
 ```bash
-claude mcp add patterncraft -- npx -y patterncraft mcp
+claude mcp add patterncraft -- npx -y @ozkurtomer/patterncraft mcp
 ```
 
 Then just ask Claude Code:
@@ -258,7 +258,7 @@ patterncraft for search, project analysis, guarded writes and verification. `app
 Other MCP clients (Claude Desktop, Cursor, Windsurf…) use the same entry:
 
 ```json
-{ "mcpServers": { "patterncraft": { "command": "npx", "args": ["-y", "patterncraft", "mcp"] } } }
+{ "mcpServers": { "patterncraft": { "command": "npx", "args": ["-y", "@ozkurtomer/patterncraft", "mcp"] } } }
 ```
 
 ### Glama

@@ -18,7 +18,7 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Demo GIF in the README.
-- npm package: `npm install -g patterncraft` or `npx patterncraft`; publish workflow with npm provenance.
+- npm package: `npm install -g @ozkurtomer/patterncraft` or `npx @ozkurtomer/patterncraft`; publish workflow with npm provenance.
 - Claude Code plugin marketplace (`/plugin marketplace add ozkurtomer/patterncraft`); `.mcp.json` runs the server through `npx`.
 
 ## [0.1.0] - 2026-12-08

@@ -27,8 +27,8 @@ jobs:
         id: check
         run: |
           v=$(node -p "require('./package.json').version")
-          if npm view "patterncraft@$v" version >/dev/null 2>&1; then
-            echo "patterncraft@$v is already published"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          if npm view "@ozkurtomer/patterncraft@$v" version >/dev/null 2>&1; then
+            echo "@ozkurtomer/patterncraft@$v is already published"; echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.check.outputs.skip != 'true'
         run: npm publish --provenance --access public

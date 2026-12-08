@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>patterncraft: your code patterns, adapted to any project</title>
+<meta name="description" content="Index your own code patterns and adapt them to any project with a self-healing LLM loop that keeps fixing until the build passes. CLI, MCP server and Claude Code plugin.">
+<meta property="og:title" content="patterncraft">
+<meta property="og:description" content="Index your own code patterns and adapt them to any project with a self-healing LLM loop that keeps fixing until the build passes. CLI, MCP server and Claude Code plugin.">
+<meta property="og:image" content="https://ozkurtomer.github.io/patterncraft/demo.gif">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--text:#e6ebf4;--muted:#9aa5ba;--border:#222b3d;--a:#a78bfa;--a2:#f472b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--a)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}nav .links a:hover{color:var(--text)}
+header{text-align:center;padding:44px 0 10px;position:relative}
+header:before{content:"";position:absolute;inset:-40px 0 auto;height:420px;background:radial-gradient(600px 260px at 50% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent);z-index:-1}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:4px 12px;color:var(--muted);font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:19px;max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--a);color:#0b0f17}.btn.ghost{border:1px solid var(--border);color:var(--text)}
+.hero{margin:40px auto 0;max-width:880px;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 70px #0009}
+.hero img{width:100%;display:block}
+section{padding:60px 0}
+h2{font-size:30px;margin:0 0 26px;text-align:center;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.card .ic{font-size:26px}.card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.install{max-width:760px;margin:0 auto}.install h3{margin:22px 0 8px;font-size:16px;color:var(--muted)}
+pre{position:relative;background:#070a10;border:1px solid var(--border);border-radius:10px;padding:14px 70px 14px 14px;overflow:auto;margin:0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3ff;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:var(--card);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#">🧩 patterncraft</a>
+<div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/ozkurtomer/patterncraft">GitHub</a></div></nav>
+<header>
+  <div class="badge">CLI · MCP server · Claude Code plugin · Ollama / OpenAI / Anthropic</div>
+  <h1>Your own code patterns,<br><span>adapted to any project, verified by the build.</span></h1>
+  <p class="lead">patterncraft indexes the helpers, middlewares and API clients you already wrote, adapts them to the project you are in (namespace, logging, error types, naming language), writes them with backups and keeps fixing until the build passes.</p>
+  <div class="cta"><a class="btn primary" href="#install">Get started</a><a class="btn ghost" href="https://github.com/ozkurtomer/patterncraft">★ Star on GitHub</a></div>
+  <div class="hero"><img src="demo.gif" alt="patterncraft adapting a pattern and fixing it until the build passes"></div>
+</header>
+<section id="features"><h2>Why patterncraft?</h2><div class="grid"><div class="card"><div class="ic">📚</div><h3>Your patterns, indexed</h3><p>Keep the good code from old repositories as searchable, reusable patterns instead of copy-paste.</p></div><div class="card"><div class="ic">🧠</div><h3>Adapts to the project</h3><p>Reads the target project and rewrites namespaces, imports, logger and error types, naming language and formatting.</p></div><div class="card"><div class="ic">🔁</div><h3>Self-healing loop</h3><p>Runs your build or tests after writing and feeds real errors back to the model until it passes.</p></div><div class="card"><div class="ic">🛟</div><h3>Safe writes</h3><p>Every change is backed up, diffs are shown, and nothing leaves your machine with a local model.</p></div><div class="card"><div class="ic">🔌</div><h3>Works where you work</h3><p>CLI, MCP server and a ready-made Claude Code skill and plugin.</p></div><div class="card"><div class="ic">🦙</div><h3>Any model</h3><p>Local models through Ollama (qwen2.5-coder) or any OpenAI- or Anthropic-compatible API.</p></div></div></section>
+
+<section id="install" class="install"><h2>Install</h2><h3>Try it with npx</h3><pre><code>npx @ozkurtomer/patterncraft init --with-examples
+npx @ozkurtomer/patterncraft search retry</code><button class="copy" aria-label="Copy">Copy</button></pre><h3>Install globally</h3><pre><code>npm i -g @ozkurtomer/patterncraft
+patterncraft add &quot;retry http client&quot; --into src/Http</code><button class="copy" aria-label="Copy">Copy</button></pre><h3>Claude Code plugin</h3><pre><code>/plugin marketplace add ozkurtomer/patterncraft</code><button class="copy" aria-label="Copy">Copy</button></pre></section>
+</div>
+<footer>MIT · <a href="https://github.com/ozkurtomer/patterncraft">GitHub</a><a href="https://www.npmjs.com/package/@ozkurtomer/patterncraft">npm</a><a href="https://github.com/ozkurtomer/patterncraft/blob/main/README.tr.md">Türkçe</a> · Made by <a href="https://github.com/ozkurtomer">Ömer Özkurt</a></footer>
+<script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})</script>
+</body>
+</html>

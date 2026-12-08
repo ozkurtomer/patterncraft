@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Text tool calls from small local models are repaired before parsing (unescaped quotes and raw
+  newlines inside code), so `write_adapted_file` from e.g. `qwen2.5-coder:7b` is no longer dropped.
+- The agent loop asks the model once to write the files when it read a pattern but finished (or
+  answered in prose) without writing anything; a `no_changes` run no longer echoes a "files added" summary.
+- Node.js requirement raised to 22.12+ (required by commander 15 and vitest 5); CI tests Node 22 and 24.
+
+### Added
+
+- Demo GIF in the README.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

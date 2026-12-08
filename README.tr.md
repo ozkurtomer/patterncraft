@@ -12,6 +12,10 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="patterncraft demo" width="800">
+</p>
+
 patterncraft, daha önce yazdığın yardımcı sınıfları, middleware'leri, API istemcilerini ve mimari
 şablonları indeksler; üzerinde çalıştığın projenin kurallarına (namespace, loglama, hata tipleri,
 isimlendirme dili, biçim) göre uyarlar, yedek alarak yazar ve derleme geçene kadar kendi hatasını

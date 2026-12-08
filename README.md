@@ -15,6 +15,10 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="patterncraft demo" width="800">
+</p>
+
 patterncraft indexes the helpers, middlewares, API clients and architecture templates you already
 wrote, adapts them to the conventions of the project you are working on (namespace, logging, error
 types, naming language, formatting), writes them with backups and keeps fixing until the build passes.

@@ -255,6 +255,14 @@ Inside Claude Code the skill makes Claude do the adaptation itself (it is the st
 patterncraft for search, project analysis, guarded writes and verification. `apply_pattern` with
 `mode: "agent"` delegates to your local model instead.
 
+### Glama
+
+patterncraft is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/ozkurtomer/patterncraft),
+where you can browse its tools, check its quality score and try it online with the
+[MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![patterncraft MCP server](https://glama.ai/mcp/servers/ozkurtomer/patterncraft/badges/card.svg)](https://glama.ai/mcp/servers/ozkurtomer/patterncraft)
+
 Other MCP clients (Claude Desktop, Cursor, Windsurf…) use the same entry:
 
 ```json

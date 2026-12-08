@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "patterncraft": {
+      "command": "patterncraft",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

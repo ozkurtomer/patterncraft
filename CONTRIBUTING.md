@@ -7,7 +7,7 @@ Thanks for helping! Bug reports, new example patterns, stack detectors and provi
 ```bash
 git clone https://github.com/ozkurtomer/patterncraft.git
 cd patterncraft
-nvm use            # Node 22 (see .nvmrc); Node 20+ works
+nvm use            # Node 22 (see .nvmrc); Node 22.12+ required
 npm install
 npm test
 npm run typecheck

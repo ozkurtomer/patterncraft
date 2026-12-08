@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
 ![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-000000)
 
@@ -36,7 +36,7 @@ kütüphanede tutar ve sıkıcı uyarlama işini korkuluklarla bir ajana yaptır
 
 ## Kurulum
 
-Node.js 20+ gerekir.
+Node.js 22.12+ gerekir.
 
 ```bash
 git clone https://github.com/ozkurtomer/patterncraft.git

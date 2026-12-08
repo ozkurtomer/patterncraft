@@ -1,0 +1,20 @@
+/** Public programmatic API. */
+export { loadConfig, type PatterncraftConfig } from './config.js';
+export { buildIndex, loadOrBuildIndex, loadPatternById, type PatternIndex, type IndexEntry } from './library/indexer.js';
+export { searchIndex, tokenize, type SearchHit, type SearchFilters } from './library/search.js';
+export { scanLibraries, loadPatternFromDir } from './library/scanner.js';
+export { PatternMetaSchema, type PatternMeta, type LoadedPattern } from './library/schema.js';
+export { renderTemplate, findPlaceholders } from './library/template.js';
+export { createProvider } from './llm/factory.js';
+export { OllamaProvider } from './llm/ollama.js';
+export { OpenAICompatibleProvider } from './llm/openai.js';
+export { AnthropicProvider } from './llm/anthropic.js';
+export type { LLMProvider, ChatMessage, ChatResponse, ToolCall, ToolSpec } from './llm/types.js';
+export { inspectProject, findProjectRoot, namespaceFor, detectVerifyCommand, type ProjectProfile } from './project/inspect.js';
+export { runVerification, type VerifyResult } from './project/verify.js';
+export { PathGuard, PathGuardError } from './safety/paths.js';
+export { ChangeSet, rollback, listBackups, unifiedDiff } from './safety/changeset.js';
+export { IntegrationSession, type SessionResult } from './agent/session.js';
+export { applyPattern, type ApplyRequest, type ApplyResult } from './agent/apply.js';
+export { extractPattern, savePattern, redactSecrets } from './agent/extract.js';
+export { createMcpServer, startMcpServer } from './mcp/server.js';

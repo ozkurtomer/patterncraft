@@ -1,0 +1,35 @@
+id: dotnet-correlation-logging
+title: Correlation ID Middleware + Structured JSON Logging
+version: 1.0.0
+description: >
+  Accepts or creates a correlation id per request, echoes it in the response header, puts it in
+  every log line through ILogger scopes, propagates it to outgoing HttpClient calls and writes one
+  structured "request finished" log with method, path, status and duration. Includes a one-line
+  JSON console logging setup.
+tags: [logging, correlation-id, request-id, tracing, middleware, observability, structured-logging, dotnet]
+language: csharp
+framework: aspnetcore
+dependencies: []
+when_to_use:
+  - Several services/clients call each other and you need to follow one request across logs
+  - Logs go to a collector (Loki, Seq, ELK, CloudWatch) and should be JSON with scopes
+  - Support needs a short id users can report from an error response
+when_not_to_use:
+  - Full OpenTelemetry tracing is already configured (use Activity.TraceId instead)
+  - Serilog with its own enrichers already provides the same fields
+files:
+  - source: files/CorrelationId.cs
+    target: CorrelationId.cs
+    description: Ambient context, middleware, outgoing HttpClient handler and DI/pipeline extensions
+placeholders:
+  - name: CORRELATION_HEADER
+    description: HTTP header carrying the id
+    default: X-Correlation-ID
+  - name: SERVICE_NAME
+    description: Value of the "service" field in every log scope
+    default: api
+adaptation_notes:
+  - Register early - builder.Logging.AddStructuredJsonLogging(); builder.Services.AddCorrelationId(); app.UseCorrelationId(); (before exception handling and routing).
+  - Add .AddCorrelationIdPropagation() to existing AddHttpClient registrations.
+  - Use SERVICE_NAME = the API project name (e.g. Nabiz.Api).
+  - In Turkish codebases translate the log message, keep header names and log field names in English.

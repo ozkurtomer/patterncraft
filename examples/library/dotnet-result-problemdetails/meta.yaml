@@ -1,0 +1,40 @@
+id: dotnet-result-problemdetails
+title: Result Type + Global ProblemDetails Error Handler
+version: 1.0.0
+description: >
+  Standard API result and error handling for ASP.NET Core: a Result/Result<T> type with typed errors,
+  a small application-exception hierarchy, a global IExceptionHandler that turns everything into
+  RFC 9457 ProblemDetails (with traceId), and ToHttpResult() for minimal APIs and controllers.
+tags: [error-handling, result, problemdetails, exception, api, middleware, hata, dotnet]
+language: csharp
+framework: aspnetcore
+dependencies: []
+when_to_use:
+  - A new or existing ASP.NET Core API needs consistent JSON error responses
+  - Services should return expected failures (not found, validation, conflict) without throwing
+  - Replacing a hand-written try/catch middleware with the built-in IExceptionHandler pipeline (.NET 8+)
+when_not_to_use:
+  - The project already standardised on a library such as ErrorOr, FluentResults or OneOf
+  - Non-HTTP workers where ProblemDetails has no meaning (use only Result.cs there)
+files:
+  - source: files/Result.cs
+    target: Result.cs
+    description: Error, ErrorType, Result and Result<T>
+  - source: files/AppExceptions.cs
+    target: AppExceptions.cs
+    description: Exception hierarchy mapped to HTTP status codes
+  - source: files/GlobalExceptionHandler.cs
+    target: GlobalExceptionHandler.cs
+    description: IExceptionHandler, ProblemDetails mapping, Result → IResult, DI extensions
+placeholders:
+  - name: UNEXPECTED_ERROR_TITLE
+    description: Title for 500 responses (translate for the API's audience)
+    default: An unexpected error occurred.
+  - name: VALIDATION_ERROR_TITLE
+    description: Title for 400 validation responses
+    default: One or more validation errors occurred.
+adaptation_notes:
+  - Clean Architecture - Result.cs and AppExceptions.cs belong in the Application layer, GlobalExceptionHandler.cs in the Api layer; fix the using directives accordingly.
+  - If the project already has exception types (e.g. BulunamadiHatasi, CakismaHatasi), map those in GlobalExceptionHandler instead of adding duplicates.
+  - If a custom error middleware exists (try/catch around next), replace its registration with app.UseExceptionHandler() and mention it in the summary instead of deleting the file.
+  - Register with builder.Services.AddApiErrorHandling(); and app.UseExceptionHandler();

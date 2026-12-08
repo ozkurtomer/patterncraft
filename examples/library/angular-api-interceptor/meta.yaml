@@ -1,0 +1,43 @@
+id: angular-api-interceptor
+title: Angular API Interceptor (Correlation ID + Retry + ProblemDetails errors)
+version: 1.0.0
+description: >
+  A functional HttpInterceptorFn for standalone Angular apps: adds a correlation id header,
+  retries idempotent requests on network errors / 429 / 5xx with exponential backoff and jitter,
+  and converts every failure into a typed ApiError parsed from ASP.NET ProblemDetails.
+tags: [angular, interceptor, http, retry, backoff, error-handling, problemdetails, correlation-id, frontend]
+language: typescript
+framework: angular
+dependencies:
+  - npm:@angular/common
+  - npm:rxjs
+when_to_use:
+  - Angular (standalone, provideHttpClient) frontends talking to an ASP.NET Core API that returns ProblemDetails
+  - You want one place for retry and error normalisation instead of catchError in every service
+when_not_to_use:
+  - NgModule-based apps that still use class-based HTTP_INTERCEPTORS (convert first, or adapt to a class)
+  - Calls to third-party APIs that must not receive a custom correlation header (filter by URL)
+files:
+  - source: files/api-error.ts
+    target: api-error.ts
+    description: ApiError class + ProblemDetails parsing
+  - source: files/api.interceptor.ts
+    target: api.interceptor.ts
+    description: The functional interceptor
+placeholders:
+  - name: CORRELATION_HEADER
+    description: Header name, keep in sync with the API
+    default: X-Correlation-ID
+  - name: MAX_RETRIES
+    description: Retries for idempotent requests
+    default: "2"
+  - name: API_URL_PREFIX
+    description: Only requests whose URL starts with this get the header and retry logic ('' = all)
+    default: /api
+  - name: NETWORK_ERROR_MESSAGE
+    description: Message shown when the server cannot be reached
+    default: Could not reach the server. Check your connection.
+adaptation_notes:
+  - Register in app.config.ts - provideHttpClient(withInterceptors([apiInterceptor])).
+  - Use the environment's apiUrl as API_URL_PREFIX if the app calls an absolute URL.
+  - Translate NETWORK_ERROR_MESSAGE when the UI is Turkish.

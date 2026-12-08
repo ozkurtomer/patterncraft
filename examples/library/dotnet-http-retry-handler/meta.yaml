@@ -1,0 +1,39 @@
+id: dotnet-http-retry-handler
+title: Exponential Backoff Retry Handler for HttpClient
+version: 1.0.0
+description: >
+  A DelegatingHandler that retries transient HTTP failures (408, 429, 5xx, network errors, timeouts)
+  with exponential backoff, full jitter and Retry-After support. Plugs into IHttpClientFactory
+  with one line and logs every retry through ILogger.
+tags: [retry, backoff, resilience, httpclient, http, delegatinghandler, dotnet]
+language: csharp
+framework: aspnetcore
+dependencies:
+  - nuget:Microsoft.Extensions.Http
+when_to_use:
+  - Calling third-party or internal HTTP APIs that sometimes return 429/503 or drop connections
+  - You want retries without pulling in Polly / Microsoft.Extensions.Http.Resilience
+  - Typed or named HttpClients registered with AddHttpClient
+when_not_to_use:
+  - The project already uses Microsoft.Extensions.Http.Resilience or Polly pipelines
+  - Non-idempotent calls (POST/PATCH) that the remote side cannot deduplicate
+  - Requests with non-rewindable StreamContent bodies
+files:
+  - source: files/RetryHandler.cs
+    target: RetryHandler.cs
+    description: Options, the DelegatingHandler and the IHttpClientBuilder extension
+placeholders:
+  - name: MAX_RETRIES
+    description: Default number of retries after the first attempt
+    default: "3"
+  - name: BASE_DELAY_MS
+    description: Base delay for the exponential backoff in milliseconds
+    default: "200"
+  - name: MAX_DELAY_SECONDS
+    description: Upper bound for a single wait, also caps Retry-After
+    default: "30"
+adaptation_notes:
+  - Put it in the layer that registers HttpClients (usually Infrastructure) and use that folder's namespace.
+  - Register with services.AddHttpClient<TClient>(...).AddRetryHandler(o => o.MaxRetries = 5).
+  - Follow the project's naming language for the log message and type names (e.g. TekrarDenemeHandler in Turkish codebases).
+  - Keep the idempotency check unless the user explicitly asks to retry POST requests.

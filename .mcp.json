@@ -1,8 +1,10 @@
 {
   "mcpServers": {
     "patterncraft": {
-      "command": "patterncraft",
+      "command": "npx",
       "args": [
+        "-y",
+        "patterncraft",
         "mcp"
       ]
     }

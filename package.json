@@ -43,7 +43,8 @@
     "test": "vitest run",
     "prepare": "npm run build",
     "start": "node dist/cli.js",
-    "check:examples": "bash scripts/check-dotnet-examples.sh"
+    "check:examples": "bash scripts/check-dotnet-examples.sh",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "keywords": [
     "mcp",
@@ -74,5 +75,8 @@
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

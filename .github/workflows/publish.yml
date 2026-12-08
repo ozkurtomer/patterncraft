@@ -1,0 +1,34 @@
+name: publish
+
+# Publishes to npm when a GitHub release is published.
+# Uses npm trusted publishing (OIDC): configure it once on npmjs.com →
+# patterncraft → Settings → Trusted publishing (repo ozkurtomer/patterncraft, workflow publish.yml).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - name: Skip if this version is already on npm
+        id: check
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "patterncraft@$v" version >/dev/null 2>&1; then
+            echo "patterncraft@$v is already published"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.skip != 'true'
+        run: npm publish --provenance --access public

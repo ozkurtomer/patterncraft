@@ -1,0 +1,17 @@
+{
+  "name": "patterncraft",
+  "description": "patterncraft: your own code patterns, adapted to any project and verified by the build.",
+  "owner": {
+    "name": "Ömer Özkurt",
+    "url": "https://github.com/ozkurtomer"
+  },
+  "plugins": [
+    {
+      "name": "patterncraft",
+      "source": "./",
+      "description": "Search your personal pattern library, adapt a pattern to the current project and verify the build (MCP server + skill).",
+      "category": "development",
+      "tags": ["mcp", "snippets", "patterns", "code-generation", "dotnet", "angular"]
+    }
+  ]
+}

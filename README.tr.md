@@ -4,6 +4,7 @@
 
 **Kendi kod kalıpların; her projeye uyarlanmış, derlemeyle doğrulanmış.**
 
+[![npm](https://img.shields.io/npm/v/patterncraft?color=cb3837&logo=npm)](https://www.npmjs.com/package/patterncraft)
 [![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
@@ -43,13 +44,27 @@ kütüphanede tutar ve sıkıcı uyarlama işini korkuluklarla bir ajana yaptır
 Node.js 22.12+ gerekir.
 
 ```bash
+npm install -g patterncraft     # `patterncraft` ve `pcraft` komutlarını PATH'e ekler
+patterncraft init --with-examples
+patterncraft search retry
+```
+
+Kurmadan denemek için: `npx patterncraft <komut>`.
+
+Claude Code eklentisi olarak (skill + MCP sunucusu):
+
+```text
+/plugin marketplace add ozkurtomer/patterncraft
+/plugin install patterncraft@patterncraft
+```
+
+Kaynaktan kurulum:
+
+```bash
 git clone https://github.com/ozkurtomer/patterncraft.git
 cd patterncraft
 npm install          # dist/ klasörünü de derler
-npm link             # `patterncraft` ve `pcraft` komutlarını PATH'e ekler
-
-patterncraft init --with-examples
-patterncraft search retry
+npm link
 ```
 
 ## Model yapılandırması

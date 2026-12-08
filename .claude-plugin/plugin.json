@@ -1,0 +1,14 @@
+{
+  "name": "patterncraft",
+  "displayName": "patterncraft",
+  "version": "0.1.0",
+  "description": "Reuse your own code patterns: search a personal pattern library, adapt a pattern to the current project's conventions (namespace, logging, errors, naming), write it with backups and verify the build. MCP server + skill.",
+  "author": {
+    "name": "Ömer Özkurt",
+    "url": "https://github.com/ozkurtomer"
+  },
+  "homepage": "https://github.com/ozkurtomer/patterncraft",
+  "repository": "https://github.com/ozkurtomer/patterncraft",
+  "license": "MIT",
+  "keywords": ["mcp", "snippets", "patterns", "code-generation", "dotnet", "angular", "ollama"]
+}

@@ -4,6 +4,7 @@
 
 **Your own code patterns, adapted to any project, verified by the build.**
 
+[![npm](https://img.shields.io/npm/v/patterncraft?color=cb3837&logo=npm)](https://www.npmjs.com/package/patterncraft)
 [![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
@@ -23,6 +24,10 @@ patterncraft indexes the helpers, middlewares, API clients and architecture temp
 wrote, adapts them to the conventions of the project you are working on (namespace, logging, error
 types, naming language, formatting), writes them with backups and keeps fixing until the build passes.
 It can also turn good code from a project into a new reusable pattern.
+
+```bash
+npx patterncraft init --with-examples && npx patterncraft search retry
+```
 
 It runs as a **CLI** and as an **MCP server** with a ready-made **Claude Code skill**, and works with
 **local models through Ollama** (`qwen2.5-coder`) or any **OpenAI- or Anthropic-compatible API**.
@@ -75,16 +80,26 @@ in one searchable library and lets an agent do the boring adaptation, with guard
 Requires Node.js 22.12+.
 
 ```bash
-git clone https://github.com/ozkurtomer/patterncraft.git
-cd patterncraft
-npm install          # also builds dist/
-npm link             # puts `patterncraft` and `pcraft` on your PATH
-
+npm install -g patterncraft     # puts `patterncraft` and `pcraft` on your PATH
 patterncraft init --with-examples
 patterncraft search retry
 ```
 
+Or run it without installing: `npx patterncraft <command>`.
+
 `init` creates `~/.patterncraft/` with `config.yaml`, `library/` and `index.json`.
+
+<details>
+<summary>From source</summary>
+
+```bash
+git clone https://github.com/ozkurtomer/patterncraft.git
+cd patterncraft
+npm install          # also builds dist/
+npm link
+```
+
+</details>
 
 ## Configure the model
 
@@ -195,15 +210,24 @@ namespace, URLs, e-mail addresses and secrets.
 
 ## Claude Code (MCP + skill)
 
+As a plugin (skill + MCP server in one step):
+
+```text
+/plugin marketplace add ozkurtomer/patterncraft
+/plugin install patterncraft@patterncraft
+```
+
+Per project:
+
 ```bash
 cd ~/Projects/Nabiz
 patterncraft init --claude          # adds .claude/skills/patterncraft/SKILL.md and .mcp.json
 ```
 
-or register the server globally:
+or register only the MCP server globally:
 
 ```bash
-claude mcp add patterncraft -- patterncraft mcp
+claude mcp add patterncraft -- npx -y patterncraft mcp
 ```
 
 Then just ask Claude Code:
@@ -234,7 +258,7 @@ patterncraft for search, project analysis, guarded writes and verification. `app
 Other MCP clients (Claude Desktop, Cursor, Windsurf…) use the same entry:
 
 ```json
-{ "mcpServers": { "patterncraft": { "command": "patterncraft", "args": ["mcp"] } } }
+{ "mcpServers": { "patterncraft": { "command": "npx", "args": ["-y", "patterncraft", "mcp"] } } }
 ```
 
 ## Writing patterns

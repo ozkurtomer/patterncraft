@@ -242,6 +242,14 @@ ${truncateMiddle(result.output, 8000)}`,
     let followUps: string[] = [];
     let iterations = 0;
     let nudges = 0;
+    let writeNudges = 0;
+    // Small local models often read the pattern and then answer in prose (or call finish)
+    // without ever writing a file. Push back once with a concrete instruction.
+    const writeReminder = () =>
+      `You read ${[...this.patternsRead.keys()].join(', ')} but have not written any file yet. ` +
+      'Call write_adapted_file now with the path and the COMPLETE adapted content of each file ' +
+      '(one call per file, no placeholders left), then call run_verification, then finish.';
+    const shouldPushToWrite = () => this.patternsRead.size > 0 && !this.anythingWritten() && writeNudges < 1;
 
     while (iterations < agent.maxIterations && !this.stopReason) {
       iterations += 1;
@@ -255,6 +263,11 @@ ${truncateMiddle(result.output, 8000)}`,
 
       if (calls.length === 0) {
         this.log.step(iterations, agent.maxIterations, 'model replied without a tool call');
+        if (shouldPushToWrite()) {
+          writeNudges += 1;
+          messages.push({ role: 'user', content: writeReminder() });
+          continue;
+        }
         if (nudges++ >= 1) break;
         messages.push({ role: 'user', content: 'Use the tools. Continue with the next step, or call finish if you are done.' });
         continue;
@@ -277,6 +290,13 @@ ${truncateMiddle(result.output, 8000)}`,
       }
       if (this.stopReason) break;
 
+      if (finished && shouldPushToWrite()) {
+        writeNudges += 1;
+        this.log.info('  finish requested before any file was written → asking the model to write the files');
+        messages.push({ role: 'user', content: writeReminder() });
+        continue;
+      }
+
       if (finished) {
         summary = finished.summary;
         followUps = finished.followUps;
@@ -295,7 +315,11 @@ ${truncateMiddle(result.output, 8000)}`,
 
     let status: SessionStatus;
     if (this.stopReason) status = this.stopReason;
-    else if (!this.anythingWritten()) status = 'no_changes';
+    else if (!this.anythingWritten()) {
+      status = 'no_changes';
+      // Do not echo a model claim like "added X" when nothing was written.
+      if (summary) summary = `nothing was written (model said: ${summary})`;
+    }
     else if (this.options.dryRun) status = 'dry-run';
     else if (this.options.changes.hasPending() || (this.lastVerification && !this.lastVerification.ok)) {
       status = iterations >= agent.maxIterations ? 'max_iterations' : 'verification_failed';

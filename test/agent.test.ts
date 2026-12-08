@@ -126,6 +126,33 @@ describe('IntegrationSession (agent loop)', () => {
     expect(result.summary).toBe('done');
   });
 
+  it('pushes the model to write once when it reads a pattern and finishes without writing', async () => {
+    const provider = new ScriptedProvider([
+      turn(call('read_pattern', { id: 'angular-api-interceptor' })),
+      turn(call('finish', { summary: 'added retry' })),
+      turn(call('write_adapted_file', { path: 'src/retry.ts', content: GOOD })),
+      turn(call('finish', { summary: 'added retry' })),
+    ]);
+    const { s, root } = await session(provider);
+    const result = await s.run('integrate');
+    expect(provider.seen[2]!.at(-1)!.content).toMatch(/have not written any file yet/);
+    expect(result.status).toBe('applied');
+    expect(await fs.readFile(path.join(root, 'src/retry.ts'), 'utf8')).toBe(GOOD);
+  });
+
+  it('pushes to write after a prose-only reply, and never reports a false summary', async () => {
+    const provider = new ScriptedProvider([
+      turn(call('read_pattern', { id: 'angular-api-interceptor' })),
+      { content: 'Here is the adapted RetryHandler: ...', toolCalls: [] },
+      turn(call('finish', { summary: 'Added RetryHandler' })),
+    ]);
+    const { s } = await session(provider);
+    const result = await s.run('integrate');
+    expect(provider.seen[2]!.at(-1)!.content).toMatch(/Call write_adapted_file now/);
+    expect(result.status).toBe('no_changes');
+    expect(result.summary).toBe('nothing was written (model said: Added RetryHandler)');
+  });
+
   it('accepts JSON tool calls in plain text (models without native tools)', async () => {
     const provider = new ScriptedProvider([
       { content: '```json\n{"tool":"write_adapted_file","arguments":{"path":"src/retry.ts","content":"export const retry = 1;"}}\n```', toolCalls: [] },

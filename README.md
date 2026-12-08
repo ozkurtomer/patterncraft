@@ -1,6 +1,19 @@
+<div align="center">
+
 # patterncraft
 
 **Your own code patterns, adapted to any project, verified by the build.**
+
+[![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
+![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-000000)
+
+[Quick start](#install) · [CLI](#cli) · [Claude Code](#claude-code-mcp--skill) · [Writing patterns](#writing-patterns) · [Architecture](#architecture) · [Türkçe](README.tr.md)
+
+</div>
 
 patterncraft indexes the helpers, middlewares, API clients and architecture templates you already
 wrote, adapts them to the conventions of the project you are working on (namespace, logging, error
@@ -10,7 +23,7 @@ It can also turn good code from a project into a new reusable pattern.
 It runs as a **CLI** and as an **MCP server** with a ready-made **Claude Code skill**, and works with
 **local models through Ollama** (`qwen2.5-coder`) or any **OpenAI- or Anthropic-compatible API**.
 
-> Türkçe: [README.tr.md](README.tr.md)
+An example session:
 
 ```text
 $ patterncraft add "retry http client" --into src/Nabiz.Infrastructure/Http
@@ -41,6 +54,17 @@ in one searchable library and lets an agent do the boring adaptation, with guard
 - the **verification command is detected, not chosen by the model** (`dotnet build`, `tsc --noEmit`, `npm run typecheck`, `go build`, …)
 - **max_iterations** and **max 3 self-healing fix attempts**, every step logged
 - **secrets are redacted locally** before any code is sent to a model during extraction
+
+### How it compares
+
+| | Copy-paste from an old repo | Generic AI completion | **patterncraft** |
+| --- | :---: | :---: | :---: |
+| Uses *your* proven code | ✅ | ❌ | ✅ |
+| Adapts namespace, logger, error types, naming | ❌ | partly | ✅ |
+| Checks the result with your build | ❌ | ❌ | ✅ (self-healing, max 3 fixes) |
+| Diff preview, backups, rollback | ❌ | ❌ | ✅ |
+| Works offline with a local model | ✅ | rarely | ✅ (Ollama) or no LLM at all |
+| Grows your library from new code | ❌ | ❌ | ✅ (`extract`) |
 
 ## Install
 
@@ -256,22 +280,48 @@ destination (`RootNamespace` of the nearest `.csproj` + folder path).
 
 ## Architecture
 
-```text
-                 ┌──────────────┐        ┌────────────────────┐
-  terminal ────▶ │   CLI        │        │  MCP server (stdio) │ ◀──── Claude Code / Desktop / Cursor
-                 └──────┬───────┘        └─────────┬──────────┘
-                        └──────────┬───────────────┘
-                                   ▼
-        ┌──────────────────────────────────────────────────────────┐
-        │ core                                                     │
-        │  library/   meta.yaml schema · scanner · index.json · BM25│
-        │  project/   inspect (stack, style, namespace) · verify    │
-        │  agent/     apply · IntegrationSession (ReAct loop) ·     │
-        │             tools · extract                               │
-        │  safety/    PathGuard · ChangeSet (diff, backup, plan,    │
-        │             rollback)                                     │
-        │  llm/       LLMProvider: Ollama · OpenAI-compat · Anthropic│
-        └──────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    T[Terminal] --> CLI
+    C[Claude Code / Desktop / Cursor] -->|stdio| MCP[MCP server]
+    CLI --> CORE
+    MCP --> CORE
+    subgraph CORE[core]
+        LIB[library<br/>schema · scanner · index.json · BM25]
+        PRJ[project<br/>inspect · verify]
+        AG[agent<br/>apply · loop · tools · extract]
+        SAFE[safety<br/>PathGuard · ChangeSet · rollback]
+        LLM[llm<br/>Ollama · OpenAI-compat · Anthropic]
+    end
+    AG --> LIB
+    AG --> PRJ
+    AG --> SAFE
+    AG --> LLM
+    SAFE -->|staged writes + backups| FS[(target project)]
+    PRJ -->|dotnet build / tsc| FS
+```
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as You
+    participant A as Agent loop
+    participant M as LLM
+    participant P as Project
+    U->>A: add "retry client" --into src/Infra/Http
+    A->>M: task + top-3 candidates
+    M->>A: inspect_target, read_target_file, read_pattern
+    A->>P: analyse stack, style, namespace
+    M->>A: write_adapted_file (staged, diffed)
+    A->>U: diff → approve?
+    U->>A: yes
+    A->>P: backup + write, run verification
+    P-->>A: build errors
+    A->>M: errors (fix attempt 1/3)
+    M->>A: write_adapted_file (fix)
+    A->>P: backup + write, run verification
+    P-->>A: ok
+    M->>A: finish(summary, follow-ups)
 ```
 
 **Adaptive integration loop** (`src/agent/session.ts`):
@@ -321,9 +371,11 @@ patterncraft/
 ├── examples/library/          # 4 ready-to-use patterns
 ├── skills/patterncraft/SKILL.md     # skill source (installed by `init --claude`)
 ├── .claude/skills/patterncraft/SKILL.md  # same skill, active for this repo
-├── scripts/check-dotnet-examples.sh
+├── scripts/check-dotnet-examples.sh   # renders + builds the .NET examples
+├── docs/demo.tape             # VHS script for the demo GIF
 ├── test/                      # vitest: guard, changeset, index/search, inspect, agent loop, extractor, providers, MCP
-└── .github/workflows/ci.yml
+├── .github/                   # CI, issue/PR templates, dependabot
+└── CONTRIBUTING.md · SECURITY.md · CODE_OF_CONDUCT.md · CHANGELOG.md
 ```
 
 ## Development
@@ -333,9 +385,25 @@ npm install
 npm test             # vitest (agent loop is tested with a scripted fake LLM)
 npm run typecheck
 npm run build
-bash scripts/check-dotnet-examples.sh   # needs the .NET 10 SDK
+npm run check:examples                  # renders + builds the .NET examples (needs the .NET 10 SDK)
+vhs docs/demo.tape                      # re-record docs/demo.gif
 ```
+
+## Roadmap
+
+- [ ] Embedding search (optional, local) next to BM25
+- [ ] Multi-file patterns that span layers (Application + Infrastructure + Api in one go)
+- [ ] `patterncraft diff <id>`: compare a pattern with the copies already living in your projects
+- [ ] Pattern versions and "upgrade the copies in my projects" flow
+- [ ] More example patterns: EF Core outbox, xUnit WebApplicationFactory setup, Expo/Supabase auth hook
+
+Ideas and pattern proposals are welcome in [issues](https://github.com/ozkurtomer/patterncraft/issues).
+If patterncraft saves you time, a ⭐ helps others find it.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT
+[MIT](LICENSE) © ozkurtomer

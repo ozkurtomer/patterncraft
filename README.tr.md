@@ -1,6 +1,16 @@
+<div align="center">
+
 # patterncraft
 
 **Kendi kod kalıpların; her projeye uyarlanmış, derlemeyle doğrulanmış.**
+
+[![CI](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ozkurtomer/patterncraft/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)
+![Ollama](https://img.shields.io/badge/Ollama-local%20LLM-000000)
+
+</div>
 
 patterncraft, daha önce yazdığın yardımcı sınıfları, middleware'leri, API istemcilerini ve mimari
 şablonları indeksler; üzerinde çalıştığın projenin kurallarına (namespace, loglama, hata tipleri,
@@ -129,6 +139,12 @@ hata tipleri (`BulunamadiHatasi` gibi), test framework'ü, benzer dosyalar ve do
 
 Mimari, dizin yapısı ve kalıp formatının ayrıntıları için [README.md](README.md).
 
+## Katkı
+
+[CONTRIBUTING.md](CONTRIBUTING.md) · Güvenlik bildirimi: [SECURITY.md](SECURITY.md)
+
+İşine yaradıysa bir ⭐ başkalarının da bulmasına yardım eder.
+
 ## Lisans
 
-MIT
+[MIT](LICENSE) © ozkurtomer

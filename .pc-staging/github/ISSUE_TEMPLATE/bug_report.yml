@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Command or MCP tool call, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Run with `-v` (or `PATTERNCRAFT_LOG=debug`) and paste the relevant part. Remove secrets.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: patterncraft version
+      placeholder: patterncraft --version
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: LLM provider
+      options: [none (--no-llm / template), ollama, openai-compatible, anthropic]
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: qwen2.5-coder:14b
+  - type: input
+    id: env
+    attributes:
+      label: OS / Node / target stack
+      placeholder: macOS 15, Node 22, .NET 10 + Angular 21

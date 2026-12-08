@@ -1,0 +1,29 @@
+name: Example pattern proposal
+description: Propose a pattern for examples/library
+labels: [pattern]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Pattern
+      placeholder: Outbox pattern for EF Core
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Language / framework
+      placeholder: csharp / aspnetcore
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When to use / when not to use
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Code sketch
+      render: text

@@ -2,6 +2,15 @@
   "name": "patterncraft",
   "version": "0.1.0",
   "description": "Agentic snippet & pattern assistant: index your personal code patterns, adapt them to any project with a self-healing LLM loop, extract new ones. CLI + MCP server.",
+  "author": "ozkurtomer",
+  "homepage": "https://github.com/ozkurtomer/patterncraft#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozkurtomer/patterncraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ozkurtomer/patterncraft/issues"
+  },
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -33,18 +42,26 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "prepare": "npm run build",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "check:examples": "bash scripts/check-dotnet-examples.sh"
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "claude-code",
-    "agent",
+    "ai-agent",
+    "code-generation",
     "snippets",
-    "patterns",
-    "codegen",
+    "snippet-manager",
+    "design-patterns",
     "ollama",
-    "cli"
+    "local-llm",
+    "dotnet",
+    "aspnetcore",
+    "angular",
+    "cli",
+    "developer-tools"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

@@ -1,7 +1,7 @@
 {
   "name": "patterncraft",
   "displayName": "patterncraft",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Reuse your own code patterns: search a personal pattern library, adapt a pattern to the current project's conventions (namespace, logging, errors, naming), write it with backups and verify the build. MCP server + skill.",
   "author": {
     "name": "Ömer Özkurt",

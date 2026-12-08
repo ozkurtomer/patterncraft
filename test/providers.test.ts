@@ -78,4 +78,17 @@ describe('providers', () => {
     expect(parseTextToolCall('I will call {"tool":"finish","arguments":{"summary":"a"}}', ['finish'])).toMatchObject({ name: 'finish', arguments: { summary: 'a' } });
     expect(parseTextToolCall('{"tool":"rm_rf","arguments":{}}', ['finish'])).toBeUndefined();
   });
+
+  it('repairs unescaped quotes and raw newlines in text tool calls from small models', () => {
+    const code = 'var reason = $"HTTP {(int)status}";\nlog("a", "b");\nvar x = new[] { "a", "b" };';
+    const reply = `{"name": "write_adapted_file", "arguments": {"path": "src/Http/RetryHandler.cs", "content": "${code.replace(/\n/g, '\\n')}", "reason": "adapted"}}`;
+    expect(() => JSON.parse(reply)).toThrow();
+    const parsed = parseTextToolCall(reply, ['write_adapted_file']);
+    expect(parsed).toMatchObject({ name: 'write_adapted_file', arguments: { path: 'src/Http/RetryHandler.cs', content: code, reason: 'adapted' } });
+
+    const rawNewlines = '{"name": "finish", "arguments": {"summary": "line one\nline two", "follow_ups": ["register it", "add "tests""]}}';
+    expect(parseTextToolCall(rawNewlines, ['finish'])).toMatchObject({
+      arguments: { summary: 'line one\nline two', follow_ups: ['register it', 'add "tests"'] },
+    });
+  });
 });

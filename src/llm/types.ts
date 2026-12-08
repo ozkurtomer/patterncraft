@@ -72,18 +72,89 @@ export function parseTextToolCall(content: string, toolNames: string[]): ToolCal
     const start = candidate.indexOf('{');
     const end = candidate.lastIndexOf('}');
     if (start === -1 || end <= start) continue;
-    try {
-      const obj = JSON.parse(candidate.slice(start, end + 1)) as Record<string, unknown>;
+    const json = candidate.slice(start, end + 1);
+    for (const text of [json, () => repairJsonStrings(json)]) {
+      const obj = tryParseObject(typeof text === 'function' ? text() : text);
+      if (!obj) continue;
       const name = (obj.tool ?? obj.name ?? obj.function) as string | undefined;
       const args = (obj.arguments ?? obj.args ?? obj.parameters ?? {}) as Record<string, unknown>;
-      if (name && toolNames.includes(name) && typeof args === 'object') {
+      if (name && toolNames.includes(name) && typeof args === 'object' && args !== null) {
         return { id: newToolCallId(), name, arguments: args };
       }
-    } catch {
-      // not JSON
     }
   }
   return undefined;
+}
+
+function tryParseObject(text: string): Record<string, unknown> | undefined {
+  try {
+    const value = JSON.parse(text) as unknown;
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Best-effort repair of the most common mistake small local models make when they emit a tool
+ * call as text: source code inside a JSON string with unescaped double quotes or raw newlines,
+ * e.g. {"content": "var s = $"HTTP {code}";"}. A quote only closes a string when what follows
+ * fits the surrounding structure (a key's ':', or ',' + next key / '}' for an object value,
+ * ',' / ']' for an array item); any other quote is escaped. Used only after a strict parse failed.
+ */
+export function repairJsonStrings(input: string): string {
+  const stack: Array<'{' | '['> = [];
+  let out = '';
+  let inString = false;
+  let isKey = false;
+  let expectKey = false;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i]!;
+    if (!inString) {
+      if (ch === '{') {
+        stack.push('{');
+        expectKey = true;
+      } else if (ch === '[') {
+        stack.push('[');
+      } else if (ch === '}' || ch === ']') {
+        stack.pop();
+      } else if (ch === ',') {
+        expectKey = stack.at(-1) === '{';
+      } else if (ch === ':') {
+        expectKey = false;
+      } else if (ch === '"') {
+        inString = true;
+        isKey = expectKey && stack.at(-1) === '{';
+      }
+      out += ch;
+      continue;
+    }
+    if (ch === '\\') {
+      out += ch + (input[i + 1] ?? '');
+      i += 1;
+      continue;
+    }
+    if (ch === '"') {
+      const rest = input.slice(i + 1);
+      const closes = isKey
+        ? /^\s*:/.test(rest)
+        : stack.at(-1) === '['
+          ? /^\s*[,\]]/.test(rest)
+          : /^\s*(,\s*"[^"\\\n]{1,64}"\s*:|\}[\s}\]]*(,|$))/.test(rest);
+      if (closes) {
+        inString = false;
+        out += ch;
+      } else {
+        out += '\\"';
+      }
+      continue;
+    }
+    if (ch === '\n') out += '\\n';
+    else if (ch === '\r') out += '\\r';
+    else if (ch === '\t') out += '\\t';
+    else out += ch;
+  }
+  return out;
 }
 
 export async function postJson(url: string, body: unknown, headers: Record<string, string>, timeoutSec: number): Promise<unknown> {
